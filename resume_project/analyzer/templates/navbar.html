@@ -1,0 +1,94 @@
+
+<style>
+  .custom-navbar {
+    background:
+      linear-gradient(120deg, #23272f 0%, #181a20 100%),
+      linear-gradient(135deg, rgba(0,191,166,0.18) 0%, rgba(13,111,253,0.12) 100%);
+    border-radius: 0 0 22px 22px;
+    box-shadow: 0 8px 32px rgba(0,191,166,0.18);
+    padding: 0.7rem 0;
+    border-bottom: 3px solid #00bfa6;
+    backdrop-filter: blur(8px);
+    position: relative;
+    overflow: hidden;
+  }
+  .custom-navbar::before {
+    content: '';
+    position: absolute;
+    top: -40px; left: -40px;
+    width: 120px; height: 120px;
+    background: radial-gradient(circle, #00bfa6 0%, #0d6efd 80%, transparent 100%);
+    opacity: 0.18;
+    z-index: 0;
+    border-radius: 50%;
+    filter: blur(4px);
+  }
+  .custom-navbar .navbar-brand {
+    font-weight: 800;
+    color: #00bfa6;
+    font-size: 2rem;
+    letter-spacing: 2px;
+    text-shadow: 0 2px 16px #0d6efd33;
+    text-transform: uppercase;
+  }
+  .custom-navbar .nav-link {
+    color: #f8f9fa !important;
+    font-weight: 700;
+    margin: 0 0.7rem;
+    border-radius: 12px;
+    transition: background 0.2s, color 0.2s, box-shadow 0.2s;
+    padding: 0.5rem 1.2rem;
+    font-size: 1.1rem;
+    letter-spacing: 1.2px;
+    text-transform: uppercase;
+    backdrop-filter: blur(2px);
+  }
+  .custom-navbar .nav-link:hover, .custom-navbar .nav-link.active {
+    background: linear-gradient(90deg, #00bfa6 0%, #0d6efd 100%);
+    color: #181a20 !important;
+    box-shadow: 0 2px 12px #0d6efd;
+  }
+  .custom-navbar .navbar-toggler {
+    border: none;
+    background: #181a20;
+    color: #00bfa6;
+    box-shadow: 0 2px 8px #0d6efd;
+  }
+  @media (max-width: 768px) {
+    .custom-navbar .navbar-brand { font-size: 1.3rem; }
+    .custom-navbar .nav-link { font-size: 0.95rem; padding: 0.4rem 0.7rem; }
+  }
+</style>
+<nav class="navbar navbar-expand-lg custom-navbar">
+  <div class="container-fluid">
+    <a class="navbar-brand" href="/">Resume Analyzer</a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse" id="navbarNav">
+      <ul class="navbar-nav ms-auto">
+        {% if user.is_authenticated %}
+        <li class="nav-item">
+          <a class="nav-link" href="/">Home</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" href="{% url 'analyze' %}">Analyze</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" href="{% url 'resume_edit' %}">Edit & Suggestions</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" href="{% url 'logout' %}">Logout</a>
+        </li>
+        {% else %}
+        <li class="nav-item">
+          <a class="nav-link" href="{% url 'login' %}">Login</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" href="{% url 'register' %}">Register</a>
+        </li>
+        {% endif %}
+      </ul>
+    </div>
+  </div>
+</nav>
